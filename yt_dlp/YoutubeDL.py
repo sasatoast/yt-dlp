@@ -1258,6 +1258,9 @@ class YoutubeDL:
         """ Make the outtmpl and info_dict suitable for substitution: ydl.escape_outtmpl(outtmpl) % info_dict
         @param sanitize    Whether to sanitize the output as a filename
         """
+        # Common music template convenience:
+        # "%(artist)s - %(title)s" should not produce "NA - ..." when artist is unavailable.
+        outtmpl = outtmpl.replace('%(artist)s - ', '%(artist&{} - |)s')
 
         info_dict.setdefault('epoch', int(time.time()))  # keep epoch consistent once set
 

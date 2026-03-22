@@ -732,6 +732,10 @@ class TestYoutubeDL(unittest.TestCase):
         test(NA_TEST_OUTTMPL, 'none-none-def-1234.mp4', outtmpl_na_placeholder='none')
         test(NA_TEST_OUTTMPL, '--def-1234.mp4', outtmpl_na_placeholder='')
         test('%(non_existent.0)s', 'NA')
+        test('%(artist)s - %(id)s.%(ext)s', '1234.mp4')
+        test('%(artist)s - %(id)s.%(ext)s', 'Test Artist - 1234.mp4', info={
+            **self.outtmpl_info, 'artist': 'Test Artist',
+        })
 
         # String formatting
         FMT_TEST_OUTTMPL = '%%(height)%s.%%(ext)s'
